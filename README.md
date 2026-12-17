@@ -72,20 +72,60 @@ We are now at the last part of step by step guide on how to simulate STM32 proje
 
 ## STM 32 CUBE PROGRAM :
 
+```
+#include "main.h"
+#include <stdbool.h>
 
+void push_button();
+bool button_status;
+
+void SystemClock_Config(void);
+static void MX_GPIO_Init(void);
+
+void push_button()
+{
+	button_status = HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_5);
+	if (button_status == 0)  // Button pressed (assuming active-low)
+	{
+		HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);  // Toggle LED
+		HAL_Delay(500);  // Delay to make it blink at 500ms intervals
+	}
+	else
+	{
+		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
+		HAL_Delay(500);
+	}
+}
+
+int main(void)
+{
+	HAL_Init();
+	SystemClock_Config();
+	MX_GPIO_Init();
+	while (1)
+	{
+		push_button();
+	}
+}
+
+```
 
 
 ## Output screen shots of proteus  :
 
+<img width="1192" height="733" alt="Screenshot 2026-12-03 170106" src="https://github.com/user-attachments/assets/2353dcee-a7bc-4ffa-ab1f-9f993ac1ebf6" />
+
+
+<img width="1208" height="795" alt="Screenshot 2026-12-03 170126" src="https://github.com/user-attachments/assets/2cfa3794-be7f-4265-b57f-d883acc2202f" />
 
 
 
 ## Proteus layout(Add pdf screen shot of circuit here)
  
- 
+ <img width="1202" height="840" alt="Screenshot 2026-12-03 170144" src="https://github.com/user-attachments/assets/d64a743d-13f6-4f1b-9f00-09b0978908c3" />
+
  
  
 ## Result :
 Interfacing a digital output and digital input  with ARM microcontroller are simulated in proteus and the results are verified.
-
 
